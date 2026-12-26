@@ -58,7 +58,7 @@ export function Table({ head, children, caption }: { head: ReactNode[]; children
   );
 }
 /** Page heading for data screens. It always shows the synthetic data label and the current mode. */
-export function PageHead({ title, children, data = true }: { title: string; children?: ReactNode; data?: boolean }) {
+export function PageHead({ title, children, data = true }: { title: ReactNode; children?: ReactNode; data?: boolean }) {
   const { t } = useStore();
   return (
     <header className="mb-5">
@@ -110,3 +110,5 @@ export function Why({ rules, evidence, confidence, mode, entity, children }: { r
   );
 }
 export const when = (iso: string, lang: "en" | "bn") => iso.length <= 10 ? iso : new Date(iso).toLocaleString(lang === "bn" ? "bn-BD" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" });
+/** Picks the language for text that is written in a server page. */
+export function T({ en, bn }: { en: string; bn: string }) { const { t } = useStore(); return <>{t(en, bn)}</>; }
