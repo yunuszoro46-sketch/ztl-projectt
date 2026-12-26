@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@theme {
+  --color-page: #f4f6f7;
+  --color-ink: #15252d;
+  --color-soft: #4c5d66;
+  --color-line: #d5dde1;
+  --color-accent: #0b5d66;
+  --color-accent-dark: #084850;
+  --color-tint: #e2eff0;
+  --color-danger: #a3271c;
+  --font-sans: var(--font-hind), "Noto Sans Bengali", system-ui, sans-serif;
+}
+@layer base {
+  html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-page); color: var(--color-ink); line-height: 1.6; }
+  h1, h2, h3 { line-height: 1.3; font-weight: 600; text-wrap: balance; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  td, th { vertical-align: top; }
+  dialog { margin: auto; }
+}
+.num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-page { border: 0 !important; padding: 0 !important; }
+}
