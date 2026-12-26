@@ -1,1 +1,51 @@
-{ "checkedAt": null, "url": "https://ztl-projectt.vercel.app", "results": {} }
+{
+  "checkedAt": "2026-12-26T09:31:27.640Z",
+  "url": "https://ztl-projectt.vercel.app",
+  "results": {
+    "F1": {
+      "pass": true,
+      "actual": "Junior Web Developer. JavaScript 3 must, React 2 must, Git 2 must, SQL 2 nice to have. Pay and vacancies: Not stated.",
+      "time": "2026-12-26T09:31:16.181Z"
+    },
+    "F2": {
+      "pass": true,
+      "actual": "Score moved from 45.7% to 62.9%. Last step shown: 220 ÷ 350 × 100 = 62.9%.",
+      "time": "2026-12-26T09:31:16.197Z"
+    },
+    "F3": {
+      "pass": true,
+      "actual": "Priority 1, rule R01, 14 word reason: 12 of 20 postings (60%) ask for Git, but the programme teaches level 0. Rule text opened.",
+      "time": "2026-12-26T09:31:16.235Z"
+    },
+    "F4": {
+      "pass": true,
+      "actual": "Status Approved. Timeline shows Department head, Extra lab or project, 26 Dec 2026, 15:31. The officer role was blocked first.",
+      "time": "2026-12-26T09:31:16.269Z"
+    },
+    "F5": {
+      "pass": true,
+      "actual": "54.3% match. Order: Git, JavaScript, React, each with a reason. Second path: IT Support Technician.",
+      "time": "2026-12-26T09:31:16.296Z"
+    },
+    "F6": {
+      "pass": true,
+      "actual": "Placement 68.6% (24 ÷ 35), response 80.0%, beside alignment score 45.7%.",
+      "time": "2026-12-26T09:31:16.373Z"
+    },
+    "F7": {
+      "pass": true,
+      "actual": "Brief in English, then Bangla, with evidence, R01, route, teacher need and Draft status. Print button present.",
+      "time": "2026-12-26T09:31:16.390Z"
+    },
+    "F8": {
+      "pass": true,
+      "actual": "G-004 changed from priority 1 (R01) to priority 2 (R02). The log shows the rule change and the re-run.",
+      "time": "2026-12-26T09:31:16.467Z"
+    },
+    "F9": {
+      "pass": true,
+      "actual": "12 of 12 passed with expected and actual values, plus a new log entry. CSV export worked.",
+      "time": "2026-12-26T09:31:16.469Z"
+    }
+  }
+}
