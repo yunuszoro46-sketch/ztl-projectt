@@ -17,15 +17,15 @@ export function Landing() {
         <div>
           <h1 className="text-4xl sm:text-5xl">{t(message.en, message.bn)}</h1>
           <p className="mt-3 text-xl text-soft" lang={s.lang === "en" ? "bn" : "en"}>{t(message.bn, message.en)}</p>
-          <p className="mt-5 max-w-xl text-lg">{t("DokkhoPath helps placement officers at Dhaka polytechnics turn employer requirements into approved curriculum action. The target is 30 days instead of 180.", "DokkhoPath ঢাকার পলিটেকনিকের প্লেসমেন্ট অফিসারকে নিয়োগকারীর চাহিদা থেকে অনুমোদিত কারিকুলাম পরিবর্তনে পৌঁছাতে সাহায্য করে। লক্ষ্য ১৮০ দিনের বদলে ৩০ দিন।")}</p>
+          <p className="mt-5 max-w-xl text-lg">{t("DokkhoPath helps placement officers at Dhaka polytechnics turn employer requirements into approved curriculum action. The goal is to cut the time from new demand to an approved change from 180 days to 30.", "DokkhoPath ঢাকার পলিটেকনিকের প্লেসমেন্ট অফিসারকে নিয়োগকারীর চাহিদা থেকে অনুমোদিত কারিকুলাম পরিবর্তনে পৌঁছাতে সাহায্য করে। লক্ষ্য, নতুন চাহিদা থেকে অনুমোদন পর্যন্ত সময় ১৮০ দিন থেকে ৩০ দিনে নামানো।")}</p>
           <div className="mt-6 flex flex-wrap gap-3"><LinkButton href="/demo-user">{t("Try the demo", "ডেমো দেখুন")}</LinkButton><LinkButton kind="plain" href="/features">{t("See all features", "সব ফিচার দেখুন")}</LinkButton></div>
           <p className="mt-3 text-sm text-soft">{t("No sign-up. Synthetic data.", "সাইন-আপ লাগে না। কৃত্রিম ডেটা।")}</p>
         </div>
         <figure className="rounded-lg border border-line bg-white p-5">
           <blockquote lang="bn" className="border-b border-line pb-4">{E004_TEXT}</blockquote>
-          <table className="num mt-3 w-full text-left"><caption className="sr-only">{t("Skills read from the post and what the programme teaches", "বিজ্ঞপ্তির দক্ষতা ও পড়ানো লেভেল")}</caption>
+          <table className="num mt-3 w-full text-left [&_td]:py-2"><caption className="sr-only">{t("Skills read from the post and what the programme teaches", "বিজ্ঞপ্তির দক্ষতা ও পড়ানো লেভেল")}</caption>
             <thead><tr className="text-sm text-soft"><th className="py-1 font-medium">{t("Skill", "দক্ষতা")}</th><th className="font-medium">{t("Asked", "চাওয়া")}</th><th className="font-medium">{t("Taught", "পড়ানো")}</th></tr></thead>
-            <tbody>{[["JavaScript", 3, 1], ["React", 2, 0], ["Git", 2, 0], ["SQL", 2, 2]].map(([a, b, c]) => <tr key={a} className="border-t border-line"><td className="py-2 font-medium">{a}</td><td>{t("Level", "লেভেল")} {b}</td><td className={Number(c) < Number(b) ? "font-semibold text-accent" : ""}>{t("Level", "লেভেল")} {c}</td></tr>)}</tbody>
+            <tbody>{[["JavaScript", 3, 1], ["React", 2, 0], ["Git", 2, 0], ["SQL", 2, 2]].map(([a, b, c]) => <tr key={a} className="border-t border-line"><td className="font-medium">{a}</td><td>{t("Level", "লেভেল")} {b}</td><td className={Number(c) < Number(b) ? "font-semibold text-accent" : ""}>{t("Level", "লেভেল")} {c}</td></tr>)}</tbody>
           </table>
           <figcaption className="mt-3 text-sm text-soft">{t("Sample post E-004 against a synthetic Computer Science and Technology programme.", "নমুনা E-004 ও একটি কৃত্রিম কম্পিউটার প্রোগ্রামের তুলনা।")}</figcaption>
         </figure>

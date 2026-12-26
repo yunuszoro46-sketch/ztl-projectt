@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useId, useRef, type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { createPortal } from "react-dom";
 import { useStore } from "@/lib/store";
 import { getRule, ruleText } from "@/lib/calc";
 import { NOT_ALLOWED } from "@/lib/permissions";
@@ -75,12 +76,14 @@ export function Blocked() {
 export function RuleLink({ id }: { id: string }) {
   const { s, t } = useStore();
   const box = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (open) box.current?.showModal(); }, [open]);
   const r = getRule(s.rules, id);
   if (!r) return <>{id}</>;
   return (
     <>
-      <button type="button" onClick={() => box.current?.showModal()} className="inline-flex min-h-11 items-center text-left font-medium text-accent underline underline-offset-4">{r.id} {t(r.title, r.title_bn)}</button>
-      <dialog ref={box} aria-label={`${r.id} ${r.title}`} className="w-[min(34rem,calc(100vw-2rem))] rounded-lg border border-line bg-white p-5 text-ink backdrop:bg-ink/40">
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-11 items-center text-left font-medium text-accent underline underline-offset-4">{r.id} {t(r.title, r.title_bn)}</button>
+      {open && createPortal(<dialog ref={box} onClose={() => setOpen(false)} aria-label={`${r.id} ${r.title}`} className="w-[min(34rem,calc(100vw-2rem))] rounded-lg border border-line bg-white p-5 text-ink backdrop:bg-ink/40">
         <h2 className="text-xl">{r.id} {t(r.title, r.title_bn)}</h2>
         <dl className="my-4 grid gap-3">
           <div><dt className="text-sm text-soft">{t("Condition", "শর্ত")}</dt><dd>{ruleText(r, s.lang)}</dd></div>
@@ -89,7 +92,7 @@ export function RuleLink({ id }: { id: string }) {
           <div><dt className="text-sm text-soft">{t("Version", "সংস্করণ")}</dt><dd>{r.version}</dd></div>
         </dl>
         <Button onClick={() => box.current?.close()}>{t("Close", "বন্ধ করুন")}</Button>
-      </dialog>
+      </dialog>, document.body)}
     </>
   );
 }

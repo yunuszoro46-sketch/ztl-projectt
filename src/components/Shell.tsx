@@ -58,14 +58,14 @@ export function Shell({ children }: { children: ReactNode }) {
           </label>
           <Button kind="plain" className="px-3" lang={s.lang === "en" ? "bn" : "en"} onClick={() => set({ lang: s.lang === "en" ? "bn" : "en" })}>{s.lang === "en" ? "বাংলা" : "English"}</Button>
           <Button kind="plain" className="px-3" onClick={reset}>{t("Reset demo", "ডেমো রিসেট")}</Button>
-          <details ref={burger} className="w-full lg:hidden">
+          <details ref={burger} className="grow open:w-full lg:hidden">
             <summary className="flex min-h-11 items-center rounded-md border border-line px-3 font-medium">{t("Menu", "মেনু")}</summary>
             <nav aria-label={t("Main menu", "মূল মেনু")} className="grid grid-cols-2 gap-1 py-2">
               {menu.map(([h, en, bn]) => item(h, t(en, bn)))}
               <p className="col-span-2 mt-2 border-t border-line px-3 pt-3 text-sm text-soft">{t("About", "পরিচিতি")}</p>{about}
             </nav>
           </details>
-          <nav aria-label={t("Main menu", "মূল মেনু")} className="hidden w-full items-center gap-1 lg:flex">
+          <nav aria-label={t("Main menu", "মূল মেনু")} className="-ml-3 hidden w-full items-center gap-1 lg:flex">
             {menu.map(([h, en, bn]) => item(h, t(en, bn)))}
             <details ref={drop} className="relative">
               <summary className="flex min-h-11 items-center rounded-md px-3 font-medium hover:bg-page">{t("About", "পরিচিতি")} ▾</summary>
